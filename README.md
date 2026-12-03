@@ -64,6 +64,10 @@ The tool exposes 77 MCP tools for interacting with Kanka:
   - `update_<entity>` — Update existing
   - `delete_<entity>` — Delete existing
 
+### Entity fields
+
+`create_<entity>` and `update_<entity>` send `data` to Kanka as-is, and `get_`/`list_` return Kanka's records as-is. This server does not rename or validate entity fields, so API changes show up here without a code change. Since Kanka 3.17 (2026-11-03), items use a `locations` array instead of a single `location_id`: pass `locations` in `data` for `create_item`/`update_item` and read it from `get_item`/`list_items`. Check the [Kanka API docs](https://app.kanka.io/api-docs/1.0/items) for the exact element format.
+
 ### Listing options
 
 Big campaigns return list pages that are too large for some MCP clients to show
